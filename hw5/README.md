@@ -8,6 +8,6 @@
 
 [stopWatch.cpp](./_task1/stopWatch.cpp)
 
-![alter](./_task1/images/0.png)
+![alter](hw5/_task1/images/0.png)
 
-![alter](./_task1/images/1.png)
+![alter](hw5/_task1/images/1.png)
