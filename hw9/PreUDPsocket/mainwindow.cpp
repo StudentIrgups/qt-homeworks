@@ -60,6 +60,6 @@ void MainWindow::InboundData(QByteArray data) {
     QString str, addrStr;
     QDataStream in(&data, QIODevice::ReadOnly);
     in >> str >> addrStr;
-    ui->te_result->append("Принято сообщение от " + addrStr + ", размер сообщения " + QString::number(str.length()));
+    ui->te_result->append("Принято сообщение от " + addrStr + ", размер сообщения " + QString::number(str.length()) + " " + str);
 }
 
