@@ -40,7 +40,21 @@ private:
     DataBase* dataBase;
     QMessageBox* msg;
 
-    QString request = "SELECT title, release_year FROM film;";
-    QString request2 = "SELECT title, release_year FROM film LIMIT 5;";
+    QString request = "SELECT title, description, c.name "
+                      "FROM film f "
+                      "JOIN film_category fc on f.film_id = fc.film_id "
+                      "JOIN category      c  on c.category_id = fc.category_id ;";
+
+    QString request2 = "SELECT title, description, c.name "
+                       "FROM film          f "
+                       "JOIN film_category fc on f.film_id = fc.film_id "
+                       "JOIN category      c on c.category_id = fc.category_id "
+                       "WHERE c.name = 'Comedy' ;";
+
+    QString request3 = "SELECT title, description, c.name "
+                       "FROM film          f "
+                       "JOIN film_category fc on f.film_id = fc.film_id "
+                       "JOIN category      c on c.category_id = fc.category_id "
+                       "WHERE c.name = 'Horror' ;";
 };
 #endif // MAINWINDOW_H

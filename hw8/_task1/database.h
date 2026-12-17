@@ -5,10 +5,10 @@
 #include <QObject>
 #include <QtSql/QSqlError>
 #include <QtSql/QSqlDatabase>
-#include <QtSql/QSqlTableModel>
 #include <QtSql/QSqlQueryModel>
 #include <QHeaderView>
 #include <QSqlQuery>
+#include "sqlTableModel.h"
 
 #define POSTGRE_DRIVER "QPSQL"
 #define DB_NAME "netology_cpp"
@@ -54,7 +54,7 @@ public slots:
 private:
     QSqlDatabase* dataBase;
     QSqlQueryModel *query;
-    QSqlTableModel *model;
+    MySqlTableModel *model;
 };
 
 #endif // DATABASE_H

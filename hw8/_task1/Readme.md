@@ -6,6 +6,8 @@
 
 ![alter](./images/1.png)
 
+![alter](./images/2.png)
+
 ### To create table "film"
 
 ```

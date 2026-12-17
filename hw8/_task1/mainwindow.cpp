@@ -21,7 +21,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     //Установим размер вектора данных для подключения к БД
     dataForConnect.resize(NUM_DATA_FOR_CONNECT_TO_DB);
-    dataForConnect[hostName] = "localhost";
+    dataForConnect[hostName] = "981757-ca08998.tmweb.ru";
     dataForConnect[dbName] = "netology_cpp";
     dataForConnect[login] = "netology_usr_cpp";
     dataForConnect[pass] = "CppNeto3";
@@ -98,8 +98,10 @@ void MainWindow::on_act_connect_triggered() {
 void MainWindow::on_pb_request_clicked() {
     if (ui->cb_category->currentText() == "Все")
         emit sig_RequestToDb(request, requestAllFilms);
-    else
+    else if(ui->cb_category->currentText() == "Комедия")
         emit sig_RequestToDb(request2, requestComedy);
+    else if(ui->cb_category->currentText() == "Ужасы")
+        emit sig_RequestToDb(request3, requestHorrors);
 }
 
 /*!

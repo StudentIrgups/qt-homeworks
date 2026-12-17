@@ -34,6 +34,9 @@ void DataBase::ConnectToDataBase(QVector<QString> data)
     dataBase->setPassword(data[pass]);
     dataBase->setPort(data[port].toInt());
 
+    dataBase->setConnectOptions("connect_timeout=5");
+    qDebug() << "lastError:" << dataBase->lastError().text();
+
     bool status;
     status = dataBase->open( );
     emit sig_SendStatusConnection(status);
@@ -53,34 +56,19 @@ void DataBase::DisconnectFromDataBase(QString nameDb) {
  */
 void DataBase::RequestToDB(QString request, requestType typeR) {
     QTableWidget *table = new QTableWidget();
+    qDebug() << request << "\n";
     if (typeR == requestAllFilms) {
-        query = new QSqlQueryModel();
-        query->setQuery(request, *dataBase);
-        query->setHeaderData(0, Qt::Horizontal, tr("title"));
-        query->setHeaderData(1, Qt::Horizontal, tr("release_year"));
-
-        table->setColumnCount(query->columnCount());
-        table->setHorizontalHeaderLabels({"Название","Год выпуска"});
-        table->setRowCount(query->rowCount());
-
-        for (int row = 0; row < query->rowCount(); ++row) {
-            for (int col = 0; col < query->columnCount(); ++col) {
-                QString text = query->data(query->index(row,col)).toString();
-                table->setItem(row, col, new QTableWidgetItem(text));
-            }
-        }
-        table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-        table->setEditTriggers(QAbstractItemView::NoEditTriggers);
-        delete query;
-    } else {
-        model = new QSqlTableModel();
-        model->setQuery(request, *dataBase);
+        QSqlQuery q(*dataBase);
+        q.exec(request);
+        model = new MySqlTableModel(nullptr, *dataBase);
+        model->setQuery(std::move(q));
         model->select();
         model->setHeaderData(0, Qt::Horizontal, tr("title"));
-        model->setHeaderData(1, Qt::Horizontal, tr("release_year"));
+        model->setHeaderData(1, Qt::Horizontal, tr("description"));
+        model->setHeaderData(2, Qt::Horizontal, tr("name"));
 
         table->setColumnCount(model->columnCount());
-        table->setHorizontalHeaderLabels({"Название","Год выпуска"});
+        table->setHorizontalHeaderLabels({"Название","Описание", "Категория"});
         table->setRowCount(model->rowCount());
 
         for (int row = 0; row < model->rowCount(); ++row) {
@@ -93,6 +81,26 @@ void DataBase::RequestToDB(QString request, requestType typeR) {
         table->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
         delete model;
+    } else {
+        query = new QSqlQueryModel();
+        query->setQuery(request, *dataBase);
+        query->setHeaderData(0, Qt::Horizontal, tr("title"));
+        query->setHeaderData(1, Qt::Horizontal, tr("desctription"));
+        query->setHeaderData(2, Qt::Horizontal, tr("name"));
+
+        table->setColumnCount(query->columnCount());
+        table->setHorizontalHeaderLabels({"Название","Описание", "Категория"});
+        table->setRowCount(query->rowCount());
+
+        for (int row = 0; row < query->rowCount(); ++row) {
+            for (int col = 0; col < query->columnCount(); ++col) {
+                QString text = query->data(query->index(row,col)).toString();
+                table->setItem(row, col, new QTableWidgetItem(text));
+            }
+        }
+        table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+        table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+        delete query;
     }
     emit sig_SendDataFromDB(table, typeR);
 }
